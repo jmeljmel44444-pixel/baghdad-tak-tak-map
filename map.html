@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حدد وجهتك</title>
+</head>
+<body>
+    <h2>🗺️ حدد وجهتك</h2>
+
+    <p>اضغط على المكان الذي تريد الذهاب إليه.</p>
+
+    <button id="locationBtn">📍 استخدام موقعي الحالي</button>
+
+    <script>
+        const locationBtn = document.getElementById("locationBtn");
+
+        locationBtn.onclick = function () {
+            if (!navigator.geolocation) {
+                alert("الموقع غير مدعوم على جهازك");
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+
+                    alert(
+                        "تم تحديد الموقع:\n" +
+                        "Latitude: " + lat + "\n" +
+                        "Longitude: " + lon
+                    );
+                },
+                function () {
+                    alert("تعذر الحصول على الموقع");
+                }
+            );
+        };
+    </script>
+</body>
+</html>
